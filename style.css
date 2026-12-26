@@ -1,0 +1,277 @@
+/* =================================
+   GIOVANNI AI LAB
+   Design professionale
+================================= */
+
+:root {
+    --background: #080d18;
+    --surface: #111a2b;
+    --cyan: #00d9ff;
+    --purple: #8b5cf6;
+    --text: #e8edf7;
+    --muted: #91a0b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVIGAZIONE */
+
+header {
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #1d2b40;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 25px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 500px;
+    padding: 110px 8%;
+    background:
+        radial-gradient(ellipse at 80% 30%, #172b50 0%, transparent 55%);
+}
+
+.tag {
+    color: var(--cyan);
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 25px;
+    background: var(--cyan);
+    color: #07101d;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* SEZIONI */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+/* PROGETTI */
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--surface);
+    padding: 28px;
+    border: 1px solid #24344c;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-5px);
+}
+
+.project-card h3 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.project-card p {
+    color: var(--muted);
+}
+
+/* TECNOLOGIE */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    padding: 10px 20px;
+    background: #14243a;
+    border: 1px solid #29405c;
+    border-radius: 6px;
+    color: var(--cyan);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    border-top: 1px solid #1d2b40;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* TERMINAL */
+
+.terminal-section {
+    padding-top: 20px;
+}
+
+.terminal {
+    max-width: 750px;
+    margin: auto;
+    background: #080c12;
+    border: 1px solid #263b50;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 0 35px rgba(0, 217, 255, 0.08);
+}
+
+.terminal-header {
+    background: #172235;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f57; }
+.yellow { background: #febc2e; }
+.green { background: #28c840; }
+
+.terminal-title {
+    margin-left: 12px;
+    color: #91a0b8;
+    font-size: 13px;
+}
+
+.terminal-body {
+    padding: 25px;
+    min-height: 220px;
+    font-family: monospace;
+    font-size: 14px;
+    color: #00e5a0;
+    line-height: 2;
+}
+
+.terminal-line {
+    white-space: pre-wrap;
+}
+
+.terminal-prompt {
+    color: #00d9ff;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: #00d9ff;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+/* PROJECT STATUS */
+
+.project-card {
+    position: relative;
+    min-height: 220px;
+}
+
+.project-number {
+    color: #64748b;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.project-status {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 5px 10px;
+    border: 1px solid #36506b;
+    border-radius: 20px;
+    color: #00d9ff;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.project-card p {
+    margin-top: 8px;
+}
+
+.project-card h3 {
+    margin-top: 12px;
+}

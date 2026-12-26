@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Giovanni AI Lab | Independent Tech Lab</title>
+
+    <meta name="description"
+    content="Laboratorio indipendente di intelligenza artificiale, Python e cybersecurity.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+
+const commands = [
+    ["giovanni@debian:~$ git status",
+     "On branch main - working tree clean"],
+
+    ["giovanni@debian:~$ ollama list",
+     "qwen3:4b    2.5 GB"],
+
+    ["giovanni@debian:~$ echo AI LAB",
+     "AI LAB - SYSTEM READY"]
+];
+
+const output = document.getElementById("terminal-output");
+
+let index = 0;
+
+function addCommand() {
+
+    const command = commands[index];
+
+    const line = document.createElement("div");
+    line.className = "terminal-line";
+
+    const prompt = document.createElement("span");
+    prompt.className = "terminal-prompt";
+    prompt.textContent = command[0];
+
+    line.appendChild(prompt);
+    output.appendChild(line);
+
+    const result = document.createElement("div");
+    result.className = "terminal-line";
+    result.textContent = command[1];
+
+    output.appendChild(result);
+
+    index = (index + 1) % commands.length;
+
+    output.scrollTop = output.scrollHeight;
+
+}
+
+setTimeout(() => {
+    addCommand();
+    setInterval(addCommand, 3000);
+}, 1500);
+
+</script>
+
+<body>
+
+    <header>
+        <div class="logo">GIOVANNI // AI LAB</div>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#technologies">Technologies</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="about">
+
+            <div class="tag">INDEPENDENT TECHNOLOGY LAB</div>
+
+            <h1>
+                Exploring the<br>
+                <span>Future of AI.</span>
+            </h1>
+
+            <p>
+                Sviluppo software, sperimento con intelligenze
+                artificiali locali e studio la sicurezza
+                delle tecnologie digitali.
+                Un laboratorio indipendente dove le idee
+                diventano progetti reali.
+            </p>
+
+            <a href="#projects" class="button">
+                Esplora i progetti →
+            </a>
+
+        </section>
+        <section class="terminal-section">
+
+    <h2 class="section-title">
+        System <span>Terminal</span>
+    </h2>
+
+    <div class="terminal">
+
+        <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">
+                giovanni@debian: ~
+            </span>
+        </div>
+
+        <div class="terminal-body" id="terminal-output">
+            <div class="terminal-line">
+                <span class="terminal-prompt">giovanni@debian:~$</span>
+                whoami
+            </div>
+            <div class="terminal-line">Giovanni - Independent Developer</div>
+            <div class="terminal-line">
+                <span class="terminal-prompt">giovanni@debian:~$</span>
+                python3 --version
+            </div>
+            <div class="terminal-line">Python 3.13.5</div>
+            <div class="terminal-line">
+                <span class="terminal-prompt">giovanni@debian:~$</span>
+                echo "Exploring AI..."
+            </div>
+            <div class="terminal-line">Exploring AI...</div>
+            <div class="terminal-line">
+                <span class="terminal-prompt">giovanni@debian:~$</span>
+                <span class="cursor"></span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+        
+        <section id="projects">
+
+    <h2 class="section-title">
+        Selected <span>Projects</span>
+    </h2>
+
+    <div class="projects">
+
+        <article class="project-card">
+            <div class="project-number">01 / ARTIFICIAL INTELLIGENCE</div>
+            <h3>GiovanniAgent</h3>
+            <p>
+                Agente AI personale sviluppato in Python.
+                Sperimentazione con Ollama e modelli locali.
+            </p>
+            <span class="project-status">PROTOTYPE</span>
+        </article>
+
+        <article class="project-card">
+            <div class="project-number">02 / VECTOR GRAPHICS</div>
+            <h3>Vector AI Studio</h3>
+            <p>
+                Editor vettoriale basato su Python e PySide6,
+                con strumenti grafici e sperimentazione AI.
+            </p>
+            <span class="project-status">IN DEVELOPMENT</span>
+        </article>
+
+        <article class="project-card">
+            <div class="project-number">03 / CYBERSECURITY</div>
+            <h3>ScudoLab</h3>
+            <p>
+                Ambiente di studio per analisi di sicurezza,
+                documentazione e apprendimento informatico.
+            </p>
+            <span class="project-status">EXPERIMENTAL</span>
+        </article>
+
+        <article class="project-card">
+            <div class="project-number">04 / FLIGHT TRACKING</div>
+            <h3>Gods Eye View</h3>
+            <p>
+                Dashboard sperimentale per la visualizzazione
+                del traffico aereo e dei dati di volo.
+            </p>
+            <span class="project-status">EXPERIMENTAL</span>
+        </article>
+
+    </div>
+
+</section>
+
+           
+
+        <section id="technologies">
+
+            <h2 class="section-title">
+                Technologies <span>& Tools</span>
+            </h2>
+
+            <div class="skills">
+                <span class="skill">Python</span>
+                <span class="skill">Debian Linux</span>
+                <span class="skill">Ollama</span>
+                <span class="skill">HTML5</span>
+                <span class="skill">CSS3</span>
+                <span class="skill">Git</span>
+                <span class="skill">JavaScript</span>
+                <span class="skill">Cybersecurity</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Giovanni AI Lab · Independent Research & Development · 2026
+    </footer>
+
+</body>
+</html>
